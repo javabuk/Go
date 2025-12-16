@@ -1,0 +1,66 @@
+# Compilación
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+
+# Binarios
+formatadorscripts
+formatadorscripts.exe
+
+# Módulos Go
+go.mod
+go.sum
+
+# IDE y Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Carpetas de compilación
+bin/
+obj/
+dist/
+
+# Archivos de prueba
+ejemplo1.sql
+ejemplo2.sql
+PRUEBAS.md
+test_*.sql
+
+# Resultados de ejecución
+backup_*/
+REPORTE_CAMBIOS.md
+reporte_*.md
+*.bak
+
+# Carpetas temporales
+tmp/
+temp/
+.tmp/
+
+# Logs
+*.log
+
+# Archivos de sistema
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Directorios específicos del proyecto
+/backup_*/
+
+# Archivos generados por ejecución
+/REPORTE_CAMBIOS.md
+/reporte_*.md
+
+# Archivos compilados antiguos
+*.out

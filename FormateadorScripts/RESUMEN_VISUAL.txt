@@ -1,0 +1,306 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║        FORMATEADOR DE ARCHIVOS SQL - SOLUCIÓN PROFESIONAL EN GO         ║
+║                           Versión 1.0 - 2025                            ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ QUÉ ES                                                                   │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ Aplicación de consola que detecta y corrige automáticamente:            │
+│                                                                          │
+│  • Encoding de archivos (convertir a UTF-8)                            │
+│  • Tipo de retorno de carro (convertir a LF o CRLF)                    │
+│                                                                          │
+│ Especialmente útil para:                                                │
+│  ✓ Normalizar scripts SQL                                              │
+│  ✓ Preparar código para Git                                            │
+│  ✓ Migrar entre sistemas (Windows/Linux)                               │
+│  ✓ Unificar encoding en proyectos                                      │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ CARACTERISTICAS PRINCIPALES                                             │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ ✅ Detección automática de:                                             │
+│    • Encoding actual (UTF-8, Latin-1, etc.)                            │
+│    • Tipo de retorno de carro (LF, CRLF)                               │
+│                                                                          │
+│ ✅ Conversión segura:                                                    │
+│    • A UTF-8 (compatible con caracteres especiales)                    │
+│    • A LF (Unix) o CRLF (Windows) según necesidad                      │
+│                                                                          │
+│ ✅ Seguridad:                                                            │
+│    • Backup automático antes de modificar                              │
+│    • Solicita confirmación del usuario                                 │
+│    • Múltiples backups (uno por ejecución)                             │
+│                                                                          │
+│ ✅ Reportes:                                                             │
+│    • Reporte Markdown con detalles completos                           │
+│    • Listado de cambios por archivo                                    │
+│    • Información de timestamp y configuración                          │
+│                                                                          │
+│ ✅ Flexibilidad:                                                         │
+│    • Parámetros configurables                                          │
+│    • Múltiples tipos de archivo soportados                             │
+│    • Línea de comandos o scripts auxiliares                            │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ COMO USAR (SUPER FACIL)                                                 │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ OPCION 1: Línea de comandos                                             │
+│ ───────────────────────────────────                                     │
+│ 1. Abre PowerShell o CMD                                               │
+│ 2. Navega a la carpeta del programa                                    │
+│ 3. Ejecuta:                                                            │
+│    .\formatadorscripts.exe -dir "C:\Ruta\A\Tus\Archivos"              │
+│ 4. Responde "s" cuando pregunte si proceder                            │
+│ 5. Listo! Ver REPORTE_CAMBIOS.md                                       │
+│                                                                          │
+│ OPCION 2: Scripts auxiliares                                            │
+│ ───────────────────────────────                                         │
+│ 1. Edita ejecutar.bat o ejecutar.ps1                                   │
+│ 2. Cambia el directorio en la variable DIRECTORIO                      │
+│ 3. Ejecuta el script                                                   │
+│ 4. Espera a que termine                                                │
+│                                                                          │
+│ OPCION 3: Ver ayuda                                                     │
+│ ──────────────────────                                                  │
+│ .\formatadorscripts.exe -help                                          │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PARAMETROS                                                              │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ OBLIGATORIOS:                                                           │
+│ ─────────────                                                           │
+│  -dir <ruta>      Directorio donde están los archivos                 │
+│                                                                          │
+│ OPCIONALES:                                                             │
+│ ──────────                                                              │
+│  -type <tipo>     Tipo de archivo (defecto: sql)                      │
+│  -ending <tipo>   LF o CRLF (defecto: LF)                             │
+│  -help            Mostrar esta ayuda                                   │
+│                                                                          │
+│ EJEMPLOS:                                                               │
+│ ─────────                                                               │
+│  .\formatadorscripts.exe -dir "C:\Database\Scripts"                   │
+│  .\formatadorscripts.exe -dir "C:\Scripts" -ending CRLF                │
+│  .\formatadorscripts.exe -dir "C:\Archivos" -type sql                 │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ FLUJO DE EJECUCION                                                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Inicio                                                                 │
+│     ↓                                                                   │
+│  [1] Escanea archivos del directorio                                   │
+│     ↓                                                                   │
+│  [2] Detecta encoding y line endings                                   │
+│     ↓                                                                   │
+│  [3] Lista archivos y sus propiedades                                  │
+│     ↓                                                                   │
+│  [4] ¿Hay archivos no conformes?                                       │
+│     ↓ SÍ                    ↓ NO                                        │
+│  [5] Pregunta si actualizar  └→ Fin (sin cambios)                      │
+│     ↓                                                                   │
+│  [6] Usuario responde...                                               │
+│     ↓ SI                    ↓ NO                                        │
+│  [7] Crea carpeta de backup  └→ Fin (cancelado)                        │
+│     ↓                                                                   │
+│  [8] Convierte archivos                                                │
+│     ├─ A UTF-8 (si necesario)                                          │
+│     └─ A LF/CRLF (si necesario)                                        │
+│     ↓                                                                   │
+│  [9] Genera REPORTE_CAMBIOS.md                                         │
+│     ↓                                                                   │
+│  [10] Fin (cambios aplicados)                                          │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ARCHIVOS INCLUIDOS                                                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ EJECUTABLE:                                                             │
+│ ───────────                                                             │
+│  📄 formatadorscripts.exe          ← EL PROGRAMA (usar esto!)          │
+│                                                                          │
+│ DOCUMENTACION:                                                          │
+│ ──────────────                                                          │
+│  📖 ENTREGA.md                    ← Comienza aquí!                     │
+│  📖 INICIO_RAPIDO.md              ← Primeros pasos (5 minutos)         │
+│  📖 README.md                     ← Documentación completa             │
+│  📖 FAQ.md                        ← Preguntas frecuentes               │
+│  📖 DESARROLLO.md                 ← Para desarrolladores               │
+│  📖 COMPILACION.md                ← Cómo compilar desde código         │
+│  📖 INDICE.md                     ← Índice del proyecto                │
+│  📖 VALIDACION.md                 ← Validación completada              │
+│  📖 LEEME.txt                     ← Información general                │
+│                                                                          │
+│ CODIGO FUENTE:                                                          │
+│ ──────────────                                                          │
+│  💻 main.go                       ← Código fuente completo             │
+│  💻 go.mod                        ← Dependencias                       │
+│  💻 go.sum                        ← Hashes de dependencias             │
+│                                                                          │
+│ SCRIPTS AUXILIARES:                                                     │
+│ ──────────────────                                                      │
+│  🔧 ejecutar.bat                  ← Script Batch para Windows          │
+│  🔧 ejecutar.ps1                  ← Script PowerShell                  │
+│                                                                          │
+│ ARCHIVOS DE PRUEBA:                                                     │
+│ ──────────────────                                                      │
+│  🧪 ejemplo1.sql                  ← Para pruebas                       │
+│  🧪 ejemplo2.sql                  ← Para pruebas                       │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ REQUIERE                                                                │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ MINIMO:                                                                 │
+│ ──────                                                                  │
+│  • Windows 7 o superior                                                │
+│  • Acceso de lectura/escritura en directorios                          │
+│  • 100 MB de espacio libre (para backups)                              │
+│                                                                          │
+│ RECOMENDADO:                                                            │
+│ ────────────                                                            │
+│  • Windows 10 o superior                                               │
+│  • PowerShell 5.0+                                                     │
+│  • 500 MB de espacio libre (margen de seguridad)                       │
+│                                                                          │
+│ NO REQUIERE:                                                            │
+│ ───────────                                                             │
+│  • Go instalado (solo para recompilar)                                 │
+│  • .NET Framework (está en Windows moderno)                            │
+│  • Conexión a Internet                                                 │
+│  • Licencias especiales                                                │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ RESULTADOS DE EJECUCION                                                 │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ CARPETA DE BACKUP:                                                      │
+│ ──────────────────                                                      │
+│  backup_20251216_120000/                                               │
+│  └── ejemplo1.sql (copia original)                                     │
+│  └── ejemplo2.sql (copia original)                                     │
+│                                                                          │
+│ ARCHIVOS ACTUALIZADOS:                                                  │
+│ ──────────────────────                                                  │
+│  ejemplo1.sql (ahora UTF-8 + LF)                                       │
+│  ejemplo2.sql (ahora UTF-8 + LF)                                       │
+│                                                                          │
+│ REPORTE:                                                                │
+│ ────────                                                                │
+│  REPORTE_CAMBIOS.md (Markdown con detalles completos)                 │
+│  - Fecha y hora de ejecución                                           │
+│  - Número de archivos procesados                                       │
+│  - Lista detallada de cambios                                          │
+│  - Información de backup                                               │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ CASOS DE USO COMUNES                                                    │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 1. Normalizar scripts para SQL Server:                                  │
+│    .\formatadorscripts.exe -dir "C:\SQL_Scripts"                      │
+│                                                                          │
+│ 2. Preparar código para Git:                                            │
+│    .\formatadorscripts.exe -dir "C:\MyProject" -ending LF              │
+│                                                                          │
+│ 3. Convertir de Windows a Linux:                                        │
+│    .\formatadorscripts.exe -dir "C:\LinuxScripts" -ending LF           │
+│                                                                          │
+│ 4. Procesar archivos heredados con encoding antiguo:                    │
+│    .\formatadorscripts.exe -dir "C:\Legacy\Scripts"                   │
+│                                                                          │
+│ 5. Procesar múltiples tipos de archivo:                                 │
+│    .\formatadorscripts.exe -dir "C:\SQLFiles" -type sql                │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ INICIO RAPIDO (5 MINUTOS)                                               │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ PASO 1: Abre PowerShell                                                 │
+│ ──────────────────────────                                              │
+│  Windows + R → powershell → Enter                                      │
+│                                                                          │
+│ PASO 2: Navega a la carpeta                                             │
+│ ─────────────────────────────                                           │
+│  cd "C:\Area\Formacion\Go\FormateadorScripts"                          │
+│                                                                          │
+│ PASO 3: Ejecuta                                                         │
+│ ────────────────                                                        │
+│  .\formatadorscripts.exe -dir "C:\Tu\Carpeta\SQL"                     │
+│                                                                          │
+│ PASO 4: Responde                                                        │
+│ ─────────────────                                                       │
+│  ¿Desea proceder? → Escribe: s → Enter                                 │
+│                                                                          │
+│ PASO 5: Espera                                                          │
+│ ──────────────────                                                      │
+│  El programa procesa los archivos automáticamente                       │
+│                                                                          │
+│ PASO 6: Revisa resultados                                               │
+│ ──────────────────────────                                              │
+│  - Carpeta backup_YYYYMMDD_HHMMSS creada                               │
+│  - Archivos actualizados en lugar                                      │
+│  - Archivo REPORTE_CAMBIOS.md generado                                 │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PREGUNTAS FRECUENTES                                                    │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ P: ¿Es seguro?                                                          │
+│ R: Sí, siempre hace backup antes de modificar.                         │
+│                                                                          │
+│ P: ¿Puedo deshacer los cambios?                                         │
+│ R: Sí, copia los archivos de la carpeta backup_*                       │
+│                                                                          │
+│ P: ¿Qué necesito instalar?                                              │
+│ R: Nada, solo copiar la carpeta FormateadorScripts                     │
+│                                                                          │
+│ P: ¿Funciona con otros tipos de archivo?                                │
+│ R: Sí, usa -type para especificar: -type txt, -type sql, etc           │
+│                                                                          │
+│ P: ¿Puedo procesar miles de archivos?                                   │
+│ R: Sí, es eficiente para directorios grandes                            │
+│                                                                          │
+│ Para más preguntas → Ver FAQ.md                                         │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║                    ✅ PROYECTO COMPLETADO Y VALIDADO                    ║
+║                                                                          ║
+║                          Listo para usar ya!                            ║
+║                                                                          ║
+║                    Comienza: Lee ENTREGA.md o INICIO_RAPIDO.md         ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+Versión: 1.0 | Fecha: 16 de Diciembre de 2025 | Desarrollador: GitHub Copilot

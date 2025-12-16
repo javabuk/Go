@@ -1,0 +1,55 @@
+================================================================================
+  FORMATEADOR DE ARCHIVOS SQL - v1.0
+================================================================================
+
+DESCRIPCION:
+  Aplicación de consola para normalizar encoding (UTF-8) y retorno de carro 
+  (LF/CRLF) en archivos SQL.
+
+REQUISITOS:
+  - Windows 7 o superior
+  - Acceso de lectura/escritura en los directorios
+
+USO BASICO:
+  1. Abre PowerShell o CMD
+  2. Navega a esta carpeta
+  3. Ejecuta: .\formatadorscripts.exe -dir "C:\Ruta\A\Tus\Archivos\SQL"
+  4. Responde "s" cuando pregunte si proceder
+
+PARAMETROS:
+  -dir <ruta>      Directorio (OBLIGATORIO)
+  -type <tipo>     Tipo de archivo (defecto: sql)
+  -ending <tipo>   LF o CRLF (defecto: LF)
+  -help            Mostrar ayuda
+
+EJEMPLOS:
+  .\formatadorscripts.exe -dir "C:\Database\Scripts"
+  .\formatadorscripts.exe -dir "C:\Scripts" -ending CRLF
+  .\formatadorscripts.exe -help
+
+DOCUMENTACION:
+  - ENTREGA.md          ← Proyecto completado
+  - INICIO_RAPIDO.md    ← Primeros pasos (LEER ESTO PRIMERO!)
+  - README.md           ← Documentación completa
+  - FAQ.md              ← Preguntas frecuentes
+  - DESARROLLO.md       ← Para desarrolladores
+
+ARCHIVOS PRINCIPALES:
+  ✓ formatadorscripts.exe   ← Programa ejecutable
+  ✓ main.go                 ← Código fuente (Go)
+  ✓ ejecutar.bat            ← Script Batch
+  ✓ ejecutar.ps1            ← Script PowerShell
+
+RESULTADO:
+  - Carpeta backup_YYYYMMDD_HHMMSS con archivos originales
+  - Archivos actualizados en lugar
+  - REPORTE_CAMBIOS.md con resumen
+
+SOPORTE:
+  Consulta FAQ.md para problemas comunes
+
+================================================================================
+COMIENZA AQUI: Lee ENTREGA.md o INICIO_RAPIDO.md
+================================================================================
+
+Desarrollado con Go 1.21 - 2025
